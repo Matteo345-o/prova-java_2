@@ -1,8 +1,8 @@
-package persistence.repositories;
+package database.persistence.repositories;
 
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
-import persistence.models.Servizio;
+import database.persistence.models.Servizio;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -23,6 +23,10 @@ public class ServizioRepository  implements PanacheRepositoryBase<Servizio, Inte
 
     public List<Servizio> findByTarga(String targa) {
         return list ("veicolo.targa = ?1 order by dataIngresso desc", targa);
+    }
+
+    public Servizio findAperto(Integer veicoloid) {
+        return find("veicolo.id = ?1 and stato <> ?2",veicoloid, "ritirato").firstResult();
     }
 
     public List<Servizio> findByPresentiAlGiorno (LocalDate giorno) {

@@ -1,9 +1,9 @@
-package persistence.repositories;
+package database.persistence.repositories;
 
 
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
-import persistence.models.Proprietario;
+import database.persistence.models.Proprietario;
 
 import java.util.List;
 
@@ -14,6 +14,9 @@ public class PoprietarioRepository implements PanacheRepositoryBase<Proprietario
     public List<Proprietario> findByCognome (String cognome){
 
         return list("cognome", cognome);
+    }
+    public List<Proprietario> findByNome (String nome){
+        return list("nome", nome);
     }
 
 }
