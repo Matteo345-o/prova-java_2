@@ -17,10 +17,6 @@ public class ServizioRepository  implements PanacheRepositoryBase<Servizio, Inte
         return list ("stato <> ?1, ritirato");
     }
 
-    public List<Servizio> findStoricoByVeicolo(Integer veicoloId) {
-        return list ("veicolo.id = ?1 order by dataIngresso desc", veicoloId);
-    }
-
     public List<Servizio> findByTarga(String targa) {
         return list ("veicolo.targa = ?1 order by dataIngresso desc", targa);
     }
