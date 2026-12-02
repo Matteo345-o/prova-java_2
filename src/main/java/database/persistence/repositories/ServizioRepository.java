@@ -21,15 +21,15 @@ public class ServizioRepository  implements PanacheRepositoryBase<Servizio, Inte
         return list ("veicolo.targa = ?1 order by dataIngresso desc", targa);
     }
 
-    public Servizio findAperto(Integer veicoloid) {
-        return find("veicolo.id = ?1 and stato <> ?2",veicoloid, "ritirato").firstResult();
+    public Servizio findAperto(Integer veicoloId) {
+        return find("veicolo.id = ?1 and stato <> ?2",veicoloId, "ritirato").firstResult();
     }
 
     public List<Servizio> findByPresentiAlGiorno (LocalDate giorno) {
         LocalDateTime inizioGiorno = giorno.atStartOfDay();
         LocalDateTime inizioGiornoDopo = giorno.plusDays(1).atStartOfDay();
             return list(
-                "dataIngresso< ?1 and (dataRitiro is null or dataRitiro >=2 )",
+                "dataIngresso< ?1 and (dataRitiro is null or dataRitiro >=?2 )",
                 inizioGiornoDopo,  inizioGiorno
             );
     }
