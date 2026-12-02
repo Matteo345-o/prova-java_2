@@ -1,9 +1,8 @@
-package persistence.models;
+package database.persistence.models;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 
@@ -20,7 +19,7 @@ public class Servizio extends PanacheEntityBase {
     @JoinColumn(name = "veicolo")
     public Veicolo veicolo;
 
-    public String arrivato;
+    public String stato = "arrivato";
 
     @Column(name= "data_ingresso")
     public LocalDateTime dataIngresso = LocalDateTime.now();
