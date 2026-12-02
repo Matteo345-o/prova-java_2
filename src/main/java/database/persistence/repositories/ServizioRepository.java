@@ -14,7 +14,7 @@ public class ServizioRepository  implements PanacheRepositoryBase<Servizio, Inte
 
     public List<Servizio> findPresenti() {
 
-        return list ("stato <> ?1, ritirato");
+        return list ("stato <> ?1", "ritirato");
     }
 
     public List<Servizio> findByTarga(String targa) {
