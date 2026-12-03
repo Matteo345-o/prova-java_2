@@ -1,17 +1,17 @@
 package database.persistence.resources;
 
 import database.Service.ServizioService;
+import database.persistence.dto.NuovoVeicoloRequest;
 import database.persistence.models.Servizio;
 import jakarta.inject.Inject;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 
 import java.util.List;
 
     @Path("veicoli")
     @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)
 
     public class VeicoloResource {
     @Inject
@@ -22,5 +22,8 @@ import java.util.List;
 
     return servizioService.getPresenti();
 }
-
+    @POST
+     public Servizio nuovoVeicolo(NuovoVeicoloRequest richiesta) {
+        return servizioService.nuovoVeicolo(richiesta.targa(), richiesta.cognome(), richiesta.nome());
+    }
 }
