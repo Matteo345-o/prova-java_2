@@ -26,4 +26,9 @@ import java.util.List;
      public Servizio nuovoVeicolo(NuovoVeicoloRequest richiesta) {
         return servizioService.nuovoVeicolo(richiesta.targa(), richiesta.cognome(), richiesta.nome());
     }
+    @GET
+    @Path("{targa}/storico")
+    public List<Servizio> getStorico(@PathParam("targa") String targa){
+        return servizioService.getStoricoByTarga(targa);
+    }
 }
