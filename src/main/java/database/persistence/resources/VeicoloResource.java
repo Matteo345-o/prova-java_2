@@ -7,6 +7,7 @@ import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 
+import java.time.LocalDate;
 import java.util.List;
 
     @Path("veicoli")
@@ -30,5 +31,10 @@ import java.util.List;
     @Path("{targa}/storico")
     public List<Servizio> getStorico(@PathParam("targa") String targa){
         return servizioService.getStoricoByTarga(targa);
+    }
+    @GET
+    @Path("presenti/{giorno}")
+    public List<Servizio> getPresentiAlGiorno(@PathParam("giorno") LocalDate giorno){
+        return servizioService.getByPresentiAlGiorno(giorno);
     }
 }
