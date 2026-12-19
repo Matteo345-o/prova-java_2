@@ -1,4 +1,4 @@
-package persistence.models;
+package database.persistence.models;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
@@ -13,7 +13,7 @@ public class Veicolo extends PanacheEntityBase {
     public Integer id;
 
     @ManyToOne
-    @JoinColumn(name="proprietario")
+    @JoinColumn(name = "proprietario")
     public Proprietario proprietario;
 
     public String targa;

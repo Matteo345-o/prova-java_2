@@ -19,9 +19,8 @@ public class ExcelService {
     public byte[] esportaPresenti()throws IOException {
         //  XSSFWorkbook workbook crea una variabile chiamata workbook, che conterrà il file Excel
         //  new XSSFWorkbook() crea un file Excel nuovo e vuoto, in memoria.
-    XSSFWorkbook workbook = new XSSFWorkbook();
-
-    Sheet foglio = workbook.createSheet("Presenti");
+        XSSFWorkbook workbook = new XSSFWorkbook();
+        Sheet foglio = workbook.createSheet("Presenti");
 
     Row intestazione = foglio.createRow(0);
     intestazione.createCell(0).setCellValue("Targa");
@@ -35,7 +34,7 @@ public class ExcelService {
 
     List<Servizio> presenti = servizioService.getPresenti();
     int riga = 1;
-        for (Servizio s : presenti) {
+    for (Servizio s : presenti) {
             Row r = foglio.createRow(riga);
             r.createCell(0).setCellValue(s.veicolo.targa);
             r.createCell(1).setCellValue(s.veicolo.proprietario.nome);
