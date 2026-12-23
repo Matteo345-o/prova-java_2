@@ -1,81 +1,69 @@
-# prova-java-2
+# Officina API
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+API REST realizzata con **Quarkus** per gestire i veicoli presenti in un'officina.
+Ogni ingresso di un veicolo è un *servizio* con il proprio stato e le proprie date, così si ottengono storico e presenze per giorno.
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+## Tecnologie
 
-## Running the application in dev mode
+- Java 21, Quarkus (REST Jackson)
+- Hibernate ORM con Panache
+- PostgreSQL
+- Apache POI (export Excel)
 
-You can run your application in dev mode that enables live coding using:
+## Database
 
-```shell script
+1. Crea un database PostgreSQL vuoto (es. `officina`).
+2. Esegui lo script `database.sql`, che crea le tabelle `proprietario`, `veicolo` e `servizio`.
+
+## Configurazione
+
+In `src/main/resources/application.properties` imposta URL, utente e password del database:
+
+```properties
+quarkus.datasource.jdbc.url=jdbc:postgresql://localhost:5432/officina
+quarkus.datasource.username=postgres
+quarkus.datasource.password=la_tua_password
+```
+
+Il nome nell'URL deve coincidere con quello del database creato.
+
+## Avvio
+
+```
 ./mvnw quarkus:dev
 ```
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
+L'applicazione risponde su `http://localhost:8080`.
 
-## Packaging and running the application
+## API
 
-The application can be packaged using:
+| Metodo | Indirizzo | Descrizione |
+|---|---|---|
+| POST | `/veicoli` | Nuovo veicolo (stato `arrivato`) |
+| GET | `/veicoli/presenti` | Veicoli presenti in officina ora |
+| GET | `/veicoli/presenti/{giorno}` | Veicoli presenti il giorno indicato (`AAAA-MM-GG`) |
+| GET | `/veicoli/{targa}/storico` | Storico di un veicolo |
+| GET | `/veicoli/presenti/excel` | Esporta i presenti in un file Excel |
+| PUT | `/servizi/{id}/stato` | Modifica lo stato di un servizio |
 
-```shell script
-./mvnw package
+Esempio di corpo per `POST /veicoli`:
+
+```json
+{ "targa": "AB123CD", "nome": "Mario", "cognome": "Rossi" }
 ```
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
+Esempio di corpo per `PUT /servizi/{id}/stato`:
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
-
-If you want to build an _über-jar_, execute the following command:
-
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
+```json
+{ "stato": "accettato" }
 ```
 
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
+## Stati e vincoli
 
-## Creating a native executable
+Gli stati si possono cambiare solo in ordine:
 
-You can create a native executable using:
+`arrivato` → `accettato` → `in_lavorazione` → `pronto` → `ritirato`
 
-```shell script
-./mvnw package -Dnative
-```
-
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
-
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
-
-You can then execute your native executable with: `./target/prova-java-2-1.0-SNAPSHOT-runner`
-
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
-
-## Related Guides
-
-- REST ([guide](https://quarkus.io/guides/rest)): Build RESTful web services and APIs using Jakarta REST (formerly
-  JAX-RS)
-- REST Jackson ([guide](https://quarkus.io/guides/rest#json-serialisation)): Jackson serialization support for Quarkus
-  REST. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplified JPA/Hibernate data
-  access layer with active record and repository patterns
-- Agroal - DB connection pool ([guide](https://quarkus.io/guides/datasource)): JDBC Datasources and connection pooling
-- JDBC Driver - PostgreSQL ([guide](https://quarkus.io/guides/datasource)): Connect to the PostgreSQL database via JDBC
-
-## Provided Code
-
-### Hibernate ORM
-
-Create your first JPA entity
-
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
-
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
-
-### REST
-
-Easily start your REST Web Services
-
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+- `in_lavorazione` registra la data di inizio lavorazione, `pronto` quella di fine, `ritirato` quella di ritiro.
+- Non si può saltare uno stato né modificare un servizio già ritirato.
+- Un veicolo non può avere due servizi aperti contemporaneamente. Dopo il ritiro può rientrare con un nuovo servizio.
